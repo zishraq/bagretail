@@ -1,0 +1,244 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Premium Bags for Every Journey</h1>
+            <p>Discover our curated collection of high-quality bags from the world's leading brands. From travel essentials to fashion statements, find your perfect companion.</p>
+            <a href="#categories" class="btn btn-primary">Explore Collection</a>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section id="categories" class="categories-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Shop by Category</h2>
+            <p>Find the perfect bag for your needs</p>
+        </div>
+        <div class="categories-grid">
+            {% for category in categories %}
+            <div class="category-card">
+                <div class="category-image">
+                    {% if category.image %}
+                        <img src="{{ category.image.url }}" alt="{{ category.name }}">
+                    {% else %}
+                        <div class="placeholder-image">
+                            <span>{{ category.name|first }}</span>
+                        </div>
+                    {% endif %}
+                </div>
+                <h3>{{ category.name }}</h3>
+                <p>{{ category.description|truncatewords:10 }}</p>
+                <a href="#" class="btn-link">Shop Now →</a>
+            </div>
+            {% empty %}
+            <!-- Static categories for demonstration -->
+            <div class="category-card">
+                <div class="placeholder-image"><span>T</span></div>
+                <h3>Travel Bags</h3>
+                <p>Durable luggage and travel accessories for your adventures</p>
+                <a href="#" class="btn-link">Shop Now →</a>
+            </div>
+            <div class="category-card">
+                <div class="placeholder-image"><span>S</span></div>
+                <h3>School Bags</h3>
+                <p>Comfortable and stylish backpacks for students</p>
+                <a href="#" class="btn-link">Shop Now →</a>
+            </div>
+            <div class="category-card">
+                <div class="placeholder-image"><span>L</span></div>
+                <h3>Laptop Bags</h3>
+                <p>Protect your tech with our professional laptop bags</p>
+                <a href="#" class="btn-link">Shop Now →</a>
+            </div>
+            <div class="category-card">
+                <div class="placeholder-image"><span>B</span></div>
+                <h3>Briefcases</h3>
+                <p>Professional briefcases for the modern workplace</p>
+                <a href="#" class="btn-link">Shop Now →</a>
+            </div>
+            <div class="category-card">
+                <div class="placeholder-image"><span>F</span></div>
+                <h3>Fashion Bags</h3>
+                <p>Trendy handbags and accessories for every occasion</p>
+                <a href="#" class="btn-link">Shop Now →</a>
+            </div>
+            <div class="category-card">
+                <div class="placeholder-image"><span>W</span></div>
+                <h3>Wallets</h3>
+                <p>Premium leather wallets and card holders</p>
+                <a href="#" class="btn-link">Shop Now →</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products Section -->
+<section id="featured" class="featured-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Featured Products</h2>
+            <p>Handpicked selections from our collection</p>
+        </div>
+        <div class="products-grid">
+            {% for product in featured_products %}
+            <div class="product-card">
+                <div class="product-image">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    {% else %}
+                        <div class="placeholder-image">
+                            <span>{{ product.name|first }}</span>
+                        </div>
+                    {% endif %}
+                    {% if product.discount_percentage %}
+                        <span class="badge-discount">-{{ product.discount_percentage }}%</span>
+                    {% endif %}
+                    {% if product.is_new %}
+                        <span class="badge-new">New</span>
+                    {% endif %}
+                </div>
+                <div class="product-info">
+                    <span class="product-brand">{{ product.brand.name }}</span>
+                    <h3>{{ product.name }}</h3>
+                    <p>{{ product.short_description|default:product.description|truncatewords:15 }}</p>
+                    <div class="product-price">
+                        {% if product.discounted_price %}
+                            <span class="price-discounted">${{ product.discounted_price }}</span>
+                            <span class="price-original">${{ product.price }}</span>
+                        {% else %}
+                            <span class="price-current">${{ product.price }}</span>
+                        {% endif %}
+                    </div>
+                    <a href="#" class="btn btn-secondary">View Details</a>
+                </div>
+            </div>
+            {% empty %}
+            <!-- Demo products -->
+            {% for i in "12345678" %}
+            <div class="product-card">
+                <div class="placeholder-image"><span>B</span></div>
+                <div class="product-info">
+                    <span class="product-brand">Brand Name</span>
+                    <h3>Premium Travel Bag</h3>
+                    <p>High-quality bag perfect for all your travel needs</p>
+                    <div class="product-price">
+                        <span class="price-current">$99.99</span>
+                    </div>
+                    <a href="#" class="btn btn-secondary">View Details</a>
+                </div>
+            </div>
+            {% endfor %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Brands Section -->
+<section id="brands" class="brands-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Our Partner Brands</h2>
+            <p>We work with the world's leading bag manufacturers</p>
+        </div>
+        <div class="brands-grid">
+            {% for brand in featured_brands %}
+            <div class="brand-card">
+                {% if brand.logo %}
+                    <img src="{{ brand.logo.url }}" alt="{{ brand.name }}">
+                {% else %}
+                    <div class="brand-name">{{ brand.name }}</div>
+                {% endif %}
+            </div>
+            {% empty %}
+            <!-- Demo brands -->
+            {% for i in "123456" %}
+            <div class="brand-card">
+                <div class="brand-name">Brand {{ i }}</div>
+            </div>
+            {% endfor %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section">
+    <div class="container">
+        <div class="features-grid">
+            <div class="feature">
+                <div class="feature-icon">✓</div>
+                <h3>Quality Guaranteed</h3>
+                <p>All products are authentic and come with manufacturer warranty</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🚚</div>
+                <h3>Free Shipping</h3>
+                <p>Free delivery on orders over $50. Express shipping available</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">↩</div>
+                <h3>Easy Returns</h3>
+                <p>30-day hassle-free return policy on all products</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">💳</div>
+                <h3>Secure Payment</h3>
+                <p>Multiple payment options with bank-level security</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="about-section">
+    <div class="container">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>About {{ company.name|default:"BagWorld" }}</h2>
+                <p>{{ company.description|default:"Welcome to BagWorld, your premier destination for high-quality bags from the world's most trusted brands. With over a decade of experience in retail, we've built strong partnerships with leading manufacturers to bring you an extensive collection of travel bags, school bags, laptop bags, briefcases, fashion bags, and accessories." }}</p>
+                <p>Our mission is simple: to provide our customers with authentic, high-quality bags at competitive prices, backed by exceptional customer service. Whether you're a frequent traveler, a busy professional, a student, or a fashion enthusiast, we have the perfect bag for you.</p>
+                <p>We carefully curate our collection to ensure that every product meets our high standards for quality, durability, and style. From classic designs to the latest trends, our diverse range caters to all tastes and budgets.</p>
+            </div>
+            <div class="about-stats">
+                <div class="stat">
+                    <h3>500+</h3>
+                    <p>Products</p>
+                </div>
+                <div class="stat">
+                    <h3>50+</h3>
+                    <p>Brands</p>
+                </div>
+                <div class="stat">
+                    <h3>10K+</h3>
+                    <p>Happy Customers</p>
+                </div>
+                <div class="stat">
+                    <h3>5★</h3>
+                    <p>Average Rating</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section id="contact" class="cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <h2>Stay Updated with Our Latest Collections</h2>
+            <p>Subscribe to our newsletter and get exclusive offers and new arrival alerts</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
